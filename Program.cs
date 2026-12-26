@@ -14,11 +14,11 @@ public static class Program
 
     public static void Main()
     {
-        var service = new ReservationService();
-        var card = service.Payment;
+        var card = new Card();
+        var store = new MemoryStore();
+        var sms = new Sms();
+        var service = new ReservationService(card, store, sms);
         var course = service.Course;
-        var store = service.Store;
-        var sms = service.Notifier;
         string first = StudentScreen(service);
         string second = service.Reserve(new Student("Student2", "STANDARD"));
         Console.WriteLine($"Student1 {first} Student2 {second} [{string.Join(", ", card.Charges)}]");
